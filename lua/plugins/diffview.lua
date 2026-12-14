@@ -11,6 +11,11 @@ end
 return {
   "sindrets/diffview.nvim",
   cmd = { "DiffviewOpen", "DiffviewFileHistory" },
+  opts = {
+    file_panel = {
+      win_config = { position = "bottom", height = 10 },
+    },
+  },
   keys = {
     { "<leader>gv", toggle("DiffviewOpen origin/main...HEAD --imply-local"), desc = "Diffview branch vs main" },
     { "<leader>gV", toggle("DiffviewOpen"), desc = "Diffview uncommitted" },
