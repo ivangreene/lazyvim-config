@@ -11,14 +11,29 @@ end
 return {
   "sindrets/diffview.nvim",
   cmd = { "DiffviewOpen", "DiffviewFileHistory" },
-  opts = {
-    file_panel = {
-      win_config = { position = "bottom", height = 10 },
-    },
-  },
+  opts = function()
+    local actions = require("diffview.actions")
+    local commit_navigation = {
+      { "n", "]C", actions.select_next_commit, { desc = "Next commit" } },
+      { "n", "[C", actions.select_prev_commit, { desc = "Previous commit" } },
+    }
+    return {
+      file_panel = {
+        win_config = { position = "bottom", height = 10 },
+      },
+      file_history_panel = {
+        win_config = { position = "bottom", height = 10 },
+      },
+      keymaps = {
+        view = commit_navigation,
+        file_history_panel = commit_navigation,
+      },
+    }
+  end,
   keys = {
     { "<leader>gv", toggle("DiffviewOpen origin/main...HEAD --imply-local"), desc = "Diffview branch vs main" },
     { "<leader>gV", toggle("DiffviewOpen"), desc = "Diffview uncommitted" },
-    { "<leader>gF", "<cmd>DiffviewFileHistory %<cr>", desc = "Diffview file history" },
+    { "<leader>gH", toggle("DiffviewFileHistory --range=origin/main..HEAD"), desc = "Diffview branch commits" },
+    { "<leader>gF","<cmd>DiffviewFileHistory %<cr>", desc = "Diffview file history" },
   },
 }
