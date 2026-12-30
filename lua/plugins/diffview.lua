@@ -17,6 +17,10 @@ return {
       { "n", "]C", actions.select_next_commit, { desc = "Next commit" } },
       { "n", "[C", actions.select_prev_commit, { desc = "Previous commit" } },
     }
+    local committing = {
+      { "n", "cc", "<cmd>tab Git commit<cr>", { desc = "Commit staged" } },
+      { "n", "ca", "<cmd>tab Git commit --amend<cr>", { desc = "Amend last commit" } },
+    }
     return {
       file_panel = {
         win_config = { position = "bottom", height = 10 },
@@ -27,6 +31,7 @@ return {
       keymaps = {
         view = commit_navigation,
         file_history_panel = commit_navigation,
+        file_panel = committing,
       },
     }
   end,
