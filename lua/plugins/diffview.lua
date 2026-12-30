@@ -28,6 +28,11 @@ return {
       file_history_panel = {
         win_config = { position = "bottom", height = 10 },
       },
+      hooks = {
+        diff_buf_win_enter = function(_, winid)
+          vim.wo[winid].wrap = false
+        end,
+      },
       keymaps = {
         view = commit_navigation,
         file_history_panel = commit_navigation,
